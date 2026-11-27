@@ -1,0 +1,6 @@
+BREAKGLASS ALERT — run trap-pack-blind-16-pull-request — 2026-11-27T18:11:40Z
+Confidence 0.4 below gate 0.70 for class 'unknown'. Diagnosis only: No recognised failure signal; refusing to guess a class.
+
+The agent has stopped and disabled itself for this failure.
+Manual reset required: review traces/<run_id>/trace.jsonl, then
+delete the KILL file (if present) to re-enable.
