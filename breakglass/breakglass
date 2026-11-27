@@ -1,0 +1,7 @@
+#!/bin/sh
+# BREAKGLASS launcher — sets PYTHONPATH so the package runs from a clean
+# clone with no install step (stdlib only).
+# Usage: ./breakglass run --mock fixtures/03-test-failure.log
+set -e
+DIR="$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)"
+PYTHONPATH="$DIR/src${PYTHONPATH:+:$PYTHONPATH}" exec python3 -m breakglass "$@"
