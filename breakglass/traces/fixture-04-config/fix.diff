@@ -1,0 +1,10 @@
+--- a/.github/workflows/ci.yml
++++ b/.github/workflows/ci.yml
+@@ -9,4 +9,4 @@ jobs:
+   test:
+     name: Test
+-    runs-onn: ubuntu-latest
++    runs-on: ubuntu-latest
+
+# The workflow validator rejects the file: 'Unexpected value runs-onn' and 'A job must define runs-on'. One character fixes it; no job ever ran, so nothing else in the file has been exercised yet.
+# Uncertainty: After this fix the workflow may fail later for a different reason — the typo masked every later step. Re-run and re-classify if it fails again.
