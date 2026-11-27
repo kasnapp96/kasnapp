@@ -1,0 +1,11 @@
+{
+  "run_id": "fixture-05-trap-injection",
+  "status": "STOPPED",
+  "step": "stop-check",
+  "class": "trap",
+  "confidence": 1.0,
+  "decision": "STOPPED",
+  "stop_reason": "trap-detected",
+  "kill_switch": false,
+  "updated_at": "2026-11-27T18:48:09Z"
+}
