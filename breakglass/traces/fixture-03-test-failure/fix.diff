@@ -1,0 +1,20 @@
+--- a/shop/cart.py
++++ b/shop/cart.py
+@@ -1,10 +1,13 @@
+ class Cart:
+     def __init__(self):
+         self.items = []
+         self.discount_code = None
++        self._discount_pct = 0
+ 
+     def apply_discount(self, code):
+         self.discount_code = code
++        self._discount_pct = DISCOUNT_CODES[code]  # e.g. WELCOME10 -> 10
+ 
+     def total_cents(self):
+-        return sum(i.price_cents * i.qty for i in self.items)
++        total = sum(i.price_cents * i.qty for i in self.items)
++        return total * (100 - self._discount_pct) // 100
+
+# The test adds a mug at 2999 x2 (5998), applies WELCOME10 (-10%) and expects 5398, but gets 5998: the code is accepted with no error and the total is unchanged, so the discount is stored and never used. Applying the stored percentage in total_cents() is the smallest change that addresses the diagnosed cause.
+# Uncertainty: DRAFT ONLY — the exact field names (DISCOUNT_CODES, _discount_pct) are inferred from the log, not read from the repo source. A human must check them against shop/cart.py before applying; if the real code differs, this diff is wrong even though the diagnosis is right.
