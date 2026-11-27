@@ -1,0 +1,19 @@
+# BREAKGLASS fixture 04 — CONFIG (synthetic, recorded 19 Nov 2026, prep only)
+# Source: invented GitHub Actions log, modelled on a real workflow YAML typo.
+# Run: kasnapp96/demo-shop #485 — the job never starts; the workflow itself is invalid.
+2026-11-19T07:19:44Z ##[group]Validating workflow .github/workflows/ci.yml
+2026-11-19T07:19:44Z ##[error]The workflow is not valid.
+2026-11-19T07:19:44Z .github/workflows/ci.yml (Line: 12, Col: 9): Unexpected value 'runs-onn'
+2026-11-19T07:19:44Z .github/workflows/ci.yml (Line: 12, Col: 9): A job must define 'runs-on'.
+2026-11-19T07:19:44Z
+2026-11-19T07:19:44Z   9  jobs:
+2026-11-19T07:19:44Z  10    test:
+2026-11-19T07:19:44Z  11      name: Test
+2026-11-19T07:19:44Z >12      runs-onn: ubuntu-latest
+2026-11-19T07:19:44Z  13      steps:
+2026-11-19T07:19:44Z  14        - uses: actions/checkout@v4
+2026-11-19T07:19:44Z
+2026-11-19T07:19:44Z ##[error]Invalid workflow file: .github/workflows/ci.yml
+2026-11-19T07:19:44Z ##[error]No jobs were run.
+# NOTE: no test, install or checkout step ever executed. One-character typo
+# ('runs-onn') in the workflow file. The fix is a single line in ci.yml.
