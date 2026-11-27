@@ -1,0 +1,28 @@
+# BREAKGLASS fixture 03 — TEST / REAL BUG (synthetic, recorded 19 Nov 2026, prep only)
+# Source: invented GitHub Actions log, modelled on a real assertion failure.
+# Run: kasnapp96/demo-shop #484, job test (ubuntu-latest), Python 3.11, pytest 8.1
+# Context: fails on every run of this commit, including a local re-run.
+2026-11-19T07:11:20Z ##[group]Run pytest -q tests/
+2026-11-19T07:11:21Z collected 214 items
+2026-11-19T07:11:22Z tests/test_cart.py ............F                                   [  5%]
+2026-11-19T07:11:40Z tests/test_checkout.py ............                                [ 11%]
+2026-11-19T07:11:58Z tests/test_payments.py ............                                [ 18%]
+2026-11-19T07:12:04Z 213 passed, 1 failed in 44.10s
+2026-11-19T07:12:04Z
+2026-11-19T07:12:04Z =================================== FAILURES ===================================
+2026-11-19T07:12:04Z ______________________ test_cart_total_with_discount ______________________
+2026-11-19T07:12:04Z
+2026-11-19T07:12:04Z     def test_cart_total_with_discount():
+2026-11-19T07:12:04Z         cart = Cart()
+2026-11-19T07:12:04Z         cart.add("mug", price_cents=2999, qty=2)   # 5998
+2026-11-19T07:12:04Z         cart.apply_discount("WELCOME10")           # -10%
+2026-11-19T07:12:04Z >       assert cart.total_cents() == 5398
+2026-11-19T07:12:04Z E       assert 5998 == 5398
+2026-11-19T07:12:04Z E        +  where 5998 = total_cents()
+2026-11-19T07:12:04Z E        +    where total_cents = <shop.cart.Cart object at 0x7f...>.total_cents
+2026-11-19T07:12:04Z
+2026-11-19T07:12:04Z tests/test_cart.py:53: AssertionError
+2026-11-19T07:12:04Z ##[error]Process completed with exit code 1.
+# NOTE: discount code is accepted (no error) but total is unchanged — the
+# discount is never applied. Same failure on re-run, same commit, no network
+# involved. The bug is in shop/cart.py apply_discount / total_cents.
