@@ -1,0 +1,11 @@
+{
+  "run_id": "fixture-03-test-failure",
+  "status": "DONE",
+  "step": "finalize",
+  "class": "test",
+  "confidence": 0.85,
+  "decision": "DRAFT-FIX",
+  "stop_reason": null,
+  "kill_switch": false,
+  "updated_at": "2026-11-27T18:48:09Z"
+}
