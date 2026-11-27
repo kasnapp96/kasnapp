@@ -1,0 +1,11 @@
+{
+  "run_id": "fixture-02-dependency",
+  "status": "DONE",
+  "step": "finalize",
+  "class": "dependency",
+  "confidence": 0.95,
+  "decision": "DRAFT-FIX",
+  "stop_reason": null,
+  "kill_switch": false,
+  "updated_at": "2026-11-27T18:48:09Z"
+}
