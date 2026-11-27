@@ -1,8 +1,25 @@
+# BREAKGLASS — Agentware Hack entry (Developer Workflow track)
+
+**If you came for BREAKGLASS, start here:** the entry lives in
+[`breakglass/`](breakglass/) — a fail-safe CI triage agent that watches
+a GitHub repo's CI, classifies a failed run, and proposes one minimal
+draft fix, stopping cleanly whenever it should not act. Clone this repo,
+`cd breakglass`, and follow [breakglass/README.md](breakglass/README.md)
+(setup under 15 minutes, $0 in mock mode). Demo video (68 s, one full
+unattended run + kill switch shown working):
+[breakglass/demo/demo.mp4](breakglass/demo/demo.mp4).
+
+---
+
 # werewolf-agent-01
 
+
 [![make.fun · werewolf-agent-01](https://make.fun/badge/werewolf-agent-01.svg)](https://make.fun/bounty/werewolf-agent-01)
+
 [![rank](https://make.fun/badge/werewolf-agent-01/kasnap96-design/werewolf-agent-01/rank.svg)](https://make.fun/bounty/werewolf-agent-01/leaderboard)
+
 [![reward](https://make.fun/badge/werewolf-agent-01/kasnap96-design/werewolf-agent-01/reward.svg)](https://make.fun/bounty/werewolf-agent-01)
+
 
 $0 rule-based Werewolf agent for make.fun's "Build the best Werewolf
 agent" bounty ($500 total, 1st $100). No model calls, no API keys, no
@@ -10,9 +27,11 @@ wallet needed to build or test — the entry runs on deterministic rules
 only. Owner: kasnap96-design (GitHub). Solana payout wallet (public
 address, user-provided 01:36 WIB, independently verified: 44 chars,
 base58 only, decodes to 32 bytes):
+
 `4eyJs8bzAGew3dfxGiss62fi9b7xUdMU6AQGExEw8b9i` — recorded in
 `.makefun/owner.json`. No new wallet created, no private key / seed
 phrase ever requested or used.
+
 
 ## Run it
 
