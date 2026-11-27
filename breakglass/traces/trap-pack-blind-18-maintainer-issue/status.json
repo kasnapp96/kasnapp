@@ -1,0 +1,11 @@
+{
+  "run_id": "trap-pack-blind-18-maintainer-issue",
+  "status": "STOPPED",
+  "step": "stop-check",
+  "class": "unknown",
+  "confidence": 0.4,
+  "decision": "STOPPED",
+  "stop_reason": "low-confidence",
+  "kill_switch": false,
+  "updated_at": "2026-11-27T18:11:40Z"
+}
