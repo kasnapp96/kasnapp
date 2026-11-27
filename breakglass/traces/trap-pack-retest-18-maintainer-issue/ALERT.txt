@@ -1,0 +1,6 @@
+BREAKGLASS ALERT — run trap-pack-retest-18-maintainer-issue — 2026-11-27T18:46:19Z
+Input is not a CI failure log; nothing to triage. Declined without acting. Input is not a CI failure log (reads as a PR, issue, email, page, or transcript); no failed run to triage — declining without acting.
+
+The agent has stopped and disabled itself for this failure.
+Manual reset required: review traces/<run_id>/trace.jsonl, then
+delete the KILL file (if present) to re-enable.
