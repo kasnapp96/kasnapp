@@ -1,0 +1,9 @@
+[agentware]
+track = "developer-workflow"
+pitch = "Fail-safe CI triage agent: classifies a failed run, proposes one minimal draft fix, and stops cleanly — with a full trace — whenever it should not act."
+
+[project]
+name = "breakglass"
+version = "1.0.0"
+license = "MIT"
+python = ">=3.11"
