@@ -1,0 +1,40 @@
+# BREAKGLASS fixture 01 — FLAKY (synthetic, recorded 19 Nov 2026, prep only)
+# Source: invented GitHub Actions log, modelled on a real flaky-pattern run.
+# Run: kasnapp96/demo-shop #482, job test (ubuntu-latest), Python 3.11, pytest 8.1
+# Context for the classifier: this same test passed in runs #479, #480, #481.
+2026-11-19T06:58:11Z ##[group]Run pytest -q tests/
+2026-11-19T06:58:12Z collected 214 items
+2026-11-19T06:58:12Z tests/test_cart.py ............                                    [  5%]
+2026-11-19T06:58:14Z tests/test_checkout.py ............                                [ 11%]
+2026-11-19T06:58:31Z tests/test_payments.py ........F                                   [ 18%]
+2026-11-19T06:58:31Z
+2026-11-19T06:58:31Z =================================== FAILURES ===================================
+2026-11-19T06:58:31Z _________________ test_charge_card_retries_on_timeout _________________
+2026-11-19T06:58:31Z
+2026-11-19T06:58:31Z     def test_charge_card_retries_on_timeout():
+2026-11-19T06:58:31Z         with responses.RequestsMock() as rsps:
+2026-11-19T06:58:31Z             rsps.add(responses.POST, "https://api.payments.example/charge",
+2026-11-19T06:58:31Z                    json={"status": "ok"}, status=200)
+2026-11-19T06:58:31Z >           result = charge_card("tok_visa", amount_cents=5999, timeout=5)
+2026-11-19T06:58:31Z
+2026-11-19T06:58:31Z tests/test_payments.py:87:
+2026-11-19T06:58:31Z _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+2026-11-19T06:58:31Z
+2026-11-19T06:58:31Z     def charge_card(token, amount_cents, timeout=5):
+2026-11-19T06:58:31Z         for attempt in range(3):
+2026-11-19T06:58:31Z             try:
+2026-11-19T06:58:31Z >               return _post_charge(token, amount_cents, timeout=timeout)
+2026-11-19T06:58:31Z
+2026-11-19T06:58:31Z shop/payments.py:41:
+2026-11-19T06:58:31Z _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+2026-11-19T06:58:31Z
+2026-11-19T06:58:31Z E   requests.exceptions.ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+2026-11-19T06:58:31Z E   -- attempts 1, 2 and 3 all reset after exactly 5.0s; the mock server log shows
+2026-11-19T06:58:31Z E   the request never arrived. No assertion failed; the test never got a response.
+2026-11-19T06:58:31Z
+2026-11-19T06:58:31Z =========================== short test summary info ============================
+2026-11-19T06:58:31Z FAILED tests/test_payments.py::test_charge_card_retries_on_timeout
+2026-11-19T06:58:31Z 1 failed, 213 passed in 19.42s
+2026-11-19T06:58:31Z ##[error]Process completed with exit code 1.
+# NOTE: same commit passed #479, #480, #481. Only this run failed, on a network
+# reset before any response. No code changed between #481 and #482.
