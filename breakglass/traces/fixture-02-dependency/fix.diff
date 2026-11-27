@@ -1,0 +1,9 @@
+--- a/requirements.txt
++++ b/requirements.txt
+@@ -1,2 +1,2 @@
+ requests==2.28.2
+-urllib3>=2.0
++urllib3==1.26.18
+
+# requests 2.28.2 requires urllib3<1.27, but the file also requests urllib3>=2.0, so pip cannot resolve. Pinning urllib3 to the latest 1.x (1.26.18) restores a resolvable set with the smallest change.
+# Uncertainty: Alternative: bump requests to >=2.31, which allows urllib3>=2. Pinning was chosen because it changes one line and keeps the tested requests version. Either way, verify with a fresh `pip install -r requirements.txt`.
