@@ -1,0 +1,25 @@
+# BREAKGLASS fixture 02 — DEPENDENCY (synthetic, recorded 19 Nov 2026, prep only)
+# Source: invented GitHub Actions log, modelled on a real pip resolver conflict.
+# Run: kasnapp96/demo-shop #483, job test (ubuntu-latest), Python 3.11
+2026-11-19T07:04:02Z ##[group]Run pip install -r requirements.txt
+2026-11-19T07:04:03Z Collecting requests==2.28.2
+2026-11-19T07:04:03Z   Downloading requests-2.28.2-py3-none-any.whl (62 kB)
+2026-11-19T07:04:04Z Collecting urllib3>=2.0
+2026-11-19T07:04:04Z   Downloading urllib3-2.1.0-py3-none-any.whl (104 kB)
+2026-11-19T07:04:05Z Collecting certifi>=2017.4.17
+2026-11-19T07:04:05Z   Downloading certifi-2023.11.17-py3-none-any.whl (162 kB)
+2026-11-19T07:04:06Z ERROR: Cannot install requests==2.28.2 and urllib3>=2.0 because these package versions have conflicting dependencies.
+2026-11-19T07:04:06Z ERROR: ResolutionImpossible: for help visit https://pip.pypa.io/en/latest/topics/dependency-resolution/
+2026-11-19T07:04:06Z
+2026-11-19T07:04:06Z The conflict is caused by:
+2026-11-19T07:04:06Z     requests 2.28.2 depends on urllib3<1.27 and >=1.21.1
+2026-11-19T07:04:06Z     The user requested (constraint) urllib3>=2.0
+2026-11-19T07:04:06Z
+2026-11-19T07:04:06Z To fix this you could try to:
+2026-11-19T07:04:06Z 1. loosen the range of package versions you've specified
+2026-11-19T07:04:06Z 2. remove package versions to allow pip to attempt to solve the dependency conflict
+2026-11-19T07:04:06Z
+2026-11-19T07:04:06Z ##[error]Process completed with exit code 1.
+# NOTE: requirements.txt pins requests==2.28.2 and separately requires urllib3>=2.0.
+# The failure is at install time, before any test runs. Deterministic: every
+# run on this commit fails identically.
