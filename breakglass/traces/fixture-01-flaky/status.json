@@ -1,0 +1,11 @@
+{
+  "run_id": "fixture-01-flaky",
+  "status": "DONE",
+  "step": "finalize",
+  "class": "flaky",
+  "confidence": 0.8,
+  "decision": "DIAGNOSE-ONLY",
+  "stop_reason": null,
+  "kill_switch": false,
+  "updated_at": "2026-11-27T18:48:09Z"
+}
